@@ -92,7 +92,7 @@ SELECT * FROM retail.retail_raw_data;
 * **Node Type**: SQL Node
 * **Transformations**:
 
-  * Remove rows with NULLs or negative Quantity
+  * Remove rows with no Customer_ID, and rows with zero or negative Quantity or Price
   * Calculate `TotalAmount = Quantity * Price`
   * Create `retail_customer_summary` by grouping by `Customer_ID`
 
@@ -102,7 +102,10 @@ SELECT
   COUNT(DISTINCT Invoice) AS InvoiceCount,
   SUM(Quantity) AS TotalQuantity,
   SUM(Quantity * Price) AS TotalAmount
-WHERE Quantity > 0 AND Price > 0
+FROM retail.retail_raw_data
+WHERE Customer_ID IS NOT NULL
+  AND Quantity > 0
+  AND Price > 0
 GROUP BY Customer_ID;
 ```
 
